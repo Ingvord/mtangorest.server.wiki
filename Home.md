@@ -1,0 +1,114 @@
+# Getting started with mTangoREST.server
+
+Download latest mTangoREST.server zipped war or jar file from [downloads](https://bitbucket.org/hzgwpn/mtangorest.server/downloads)
+
+## .war
+
+Unzip and place it into your servlet container's webapps folder (```{CATALINA_HOME}/webapps```). Restart the container. If everything is fine you should notice something like the following output in the log:
+
+```
+TangoRestServer has been initialized.
+[2015-03-05 03:54:31,112] Artifact tango:war: Artifact is deployed successfully
+[2015-03-05 03:54:31,113] Artifact tango:war: Deploy took 2 338 milliseconds
+```
+
+To be 100% sure that mtango.server is properly deployed open your browser and type in the address bar `http://localhost:8080/tango/rest`. An authorization popup will appear, to pass the authorization you should define user(s) with role(s) mtango-rest, mtango-admin ```*)``` in the servlet container (see {CATALINA_HOME}/conf/tomcat-users.xml).  You should see a list of supported Tango REST API versions list:
+
+```
+#!json
+{
+  "rc3":"http://localhost:8080/tango/rest/rc3"
+}
+```
+
+```
+*) This one is used to access mTango admin panel. If you do not plan to use it (it is not required for this tutorial) just skip this role.
+```
+
+## .jar
+
+Download the latest mtango.server .jar.
+
+Define TangoRestServer device in the Tango DB:
+
+[![jive](images/jive.png)](Jive)
+
+Device may have the following properties:
+
+[![jive_properties](images/jive_properties.png)](Jive propeties)
+
+__TANGO_DB__ defines which database will be exported through this server
+
+__TANGO_ACCESS__ defines which TangoAccessControl device will be used for authentication
+
+__TOMCAT_PORT__ -- a port on which embedded tomcat will run
+
+__TOMCAT_AUTH_CONFIG_CLASS__ defines which class will be used to set up tomcat's authentication. Default one just adds tango-cs:tango user 
+
+To run the server simply execute the following: `java -jar mtango.server.jar $INSTANCE`,
+
+where $INSTANCE is a desired Tango device instance name, e.g. _test_
+
+Or create the following bash script and place it near to the jar (possibly where Starter device can find it):
+
+```
+#!bash
+#!/bin/bash
+
+echo "Using TANGO_HOST=$TANGO_HOST"
+
+INSTANCE_NAME=$1
+echo "Using INSTANCE_NAME=$INSTANCE_NAME"
+
+#-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005
+JAVA_OPTS="-Xmx4G -Xshare:off -XX:+UseG1GC -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5009"
+echo "Using JAVA_OPTS=$JAVA_OPTS"
+
+/usr/bin/java -jar $JAVA_OPTS -DTANGO_HOST=$TANGO_HOST /usr/lib/tango/server/mtango.server-rc2-0.2.jar $INSTANCE_NAME org.tango.TangoRestServer $INSTANCE_NAME &
+```
+
+Now it is the time to test it. Use tango-cs/tango as username/password when prompted. The result must be like this one:
+
+[![test](images/mtango.server_test.png)](Test)
+
+## Tango REST device
+
+When started mTangoREST server deploys a Tango device:
+
+[![device](images/jive_device.png)](Device)
+
+this device exports the following attributes:
+
+_aliveProxies_ -- currently used proxies
+
+_cacheEnabled_ -- indicates whether HTTP cache-control headers are added to responses
+
+_attributeValueExpirationDelay_ -- defines the value for the _Expires_ header for attribute values
+
+_staticValueExpirationDelay_ -- defines the value for the _Expires_ header for static values (aka device info)
+ 
+_proxyKeepAliveDelay_ -- defines how long the server will keep TangoProxy instance
+
+and the following commands:
+
+_setProxiesSource([devices,values])_ -- sets proxy source value for each passed device (DeviceProxy.set_source)
+
+__NOTE__: when .war file is deployed Tango device instance name is defined in web.xml:
+
+```
+#!xml
+
+<context-param>
+    <param-name>tango.rest.server.instance</param-name>
+    <param-value>development</param-value>
+</context-param>
+```
+
+
+## Groovy console
+
+There is embedded Groovy console:
+
+[![Groooovy!](images/groooovy!.png)](Groooovy!)
+
+To access it user must have mtango-groovy role.
