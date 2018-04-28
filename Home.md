@@ -1,6 +1,24 @@
 # Getting started with mTangoREST.server
 
-Download latest mTangoREST.server zipped war or jar file from [downloads](https://bitbucket.org/hzgwpn/mtangorest.server/downloads)
+Step-by-step guideline on how to install Tango REST API server and TangoWebapp (client) on Windows can be found here: [Tango Controls tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
+
+## setup Tango Controls environment
+
+Define TangoRestServer device in the Tango DB:
+
+[![jive](images/jive.png)](Jive)
+
+Device may have the following properties:
+
+[![jive_properties](images/jive_properties.png)](Jive propeties)
+
+__TANGO_DB__ defines which database will be exported through this server
+
+__TANGO_ACCESS__ defines which TangoAccessControl device will be used for authentication
+
+__TOMCAT_PORT__ -- a port on which embedded tomcat will run
+
+__TOMCAT_AUTH_CONFIG_CLASS__ defines which class will be used to set up tomcat's authentication. Default one just adds tango-cs:tango user 
 
 ## .war
 
@@ -29,21 +47,7 @@ To be 100% sure that mtango.server is properly deployed open your browser and ty
 
 Download the latest mtango.server .jar.
 
-Define TangoRestServer device in the Tango DB:
 
-[![jive](images/jive.png)](Jive)
-
-Device may have the following properties:
-
-[![jive_properties](images/jive_properties.png)](Jive propeties)
-
-__TANGO_DB__ defines which database will be exported through this server
-
-__TANGO_ACCESS__ defines which TangoAccessControl device will be used for authentication
-
-__TOMCAT_PORT__ -- a port on which embedded tomcat will run
-
-__TOMCAT_AUTH_CONFIG_CLASS__ defines which class will be used to set up tomcat's authentication. Default one just adds tango-cs:tango user 
 
 To run the server simply execute the following: `java -jar mtango.server.jar $INSTANCE`,
 
