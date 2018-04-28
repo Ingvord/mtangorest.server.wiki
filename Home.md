@@ -10,7 +10,7 @@ Define TangoRestServer device in the Tango DB:
 
 Device may have the following properties:
 
-[![jive_properties](images/jive_properties.png)](Jive propeties)
+![jive_properties](images/jive_properties.png)
 
 __TANGO_DB__ defines which database will be exported through this server
 
@@ -18,7 +18,9 @@ __TANGO_ACCESS__ defines which TangoAccessControl device will be used for authen
 
 __TOMCAT_PORT__ -- a port on which embedded tomcat will run
 
-__TOMCAT_AUTH_CONFIG_CLASS__ defines which class will be used to set up tomcat's authentication. Default one just adds tango-cs:tango user 
+__TOMCAT_AUTH__ defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
+
+Next you need to deploy and start mtangorest.server instance either via .war or .jar distribution:
 
 ## .war
 
@@ -74,6 +76,24 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 Now it is the time to test it. Use tango-cs/tango as username/password when prompted. The result must be like this one:
 
 [![test](images/mtango.server_test.png)](Test)
+
+## Authentication
+
+mtangorest.server uses [krb-authorization module](https://bitbucket.org/hzgwpn/krb-authorization) to perform authorization.
+
+This module supports two types of authorization mechanisms:
+
+### plain
+
+Uses simple mtangorest.server device properties:
+
+__TOMCAT_USERS__ -- comma separated usernames e.g. `ingvord, tango-cs`
+
+__TOMCAT_PASSWORDS__ -- comma separated passwords e.g. `test, tango`
+
+### kerberos
+
+kerberos integration is currently specific for DESY only. Changes in the source code are required to setup it.
 
 ## Tango REST device
 
