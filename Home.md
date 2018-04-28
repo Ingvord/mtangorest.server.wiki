@@ -87,9 +87,9 @@ This module supports two types of authorization mechanisms:
 
 Uses simple mtangorest.server device properties:
 
-__TOMCAT_USERS__ -- comma separated usernames e.g. `ingvord, tango-cs`
+__TOMCAT_USERS__ -- comma separated usernames
 
-__TOMCAT_PASSWORDS__ -- comma separated passwords e.g. `test, tango`
+__TOMCAT_PASSWORDS__ -- comma separated passwords
 
 If above properties ain't set default username/password pair is: _tango-cs_/_tango_
 
