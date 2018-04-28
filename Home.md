@@ -12,7 +12,7 @@ Device may have the following properties:
 
 ![jive_properties](images/jive_properties.png)
 
-__TANGO_DB__ [optional]{default: tango://localhost:10000/sys/database/2} defines which database will be exported through this server
+__TANGO_DB__ [optional]{default: tango://localhost:10000/sys/database/2} defines which tango_host(database)  will be exported through this server. __NOTE__ deprecated since rc4
 
 __TANGO_ACCESS__ [optional]{default: tango://localhost:10000/sys/access_control/1} defines which TangoAccessControl device will be used for authentication. Maybe set to `none` this disables TangoAccessControl integration
 
