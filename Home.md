@@ -6,19 +6,19 @@ Step-by-step guideline on how to install Tango REST API server and TangoWebapp (
 
 Define TangoRestServer device in the Tango DB:
 
-[![jive](images/jive.png)](Jive)
+![jive](images/jive.png)
 
 Device may have the following properties:
 
 ![jive_properties](images/jive_properties.png)
 
-__TANGO_DB__ defines which database will be exported through this server
+__TANGO_DB__ [optional]{default: tango://localhost:10000/sys/database/2} defines which database will be exported through this server
 
-__TANGO_ACCESS__ defines which TangoAccessControl device will be used for authentication
+__TANGO_ACCESS__ [optional]{default: tango://localhost:10000/sys/access_control/1} defines which TangoAccessControl device will be used for authentication. Maybe set to `none` this disables TangoAccessControl integration
 
-__TOMCAT_PORT__ -- a port on which embedded tomcat will run
+__TOMCAT_PORT__ [optional]{default: 10001} a port on which embedded tomcat will run
 
-__TOMCAT_AUTH__ defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
+__TOMCAT_AUTH_METHOD__ [optional]{default: plain} defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
 
 Next you need to deploy and start mtangorest.server instance either via .war or .jar distribution:
 
@@ -91,9 +91,19 @@ __TOMCAT_USERS__ -- comma separated usernames e.g. `ingvord, tango-cs`
 
 __TOMCAT_PASSWORDS__ -- comma separated passwords e.g. `test, tango`
 
+If above properties ain't set default username/password pair is: _tango-cs_/_tango_
+
 ### kerberos
 
-kerberos integration is currently specific for DESY only. Changes in the source code are required to setup it.
+Changes in the source code are required to setup it: 
+create a new file `kerberos.properties` in {src}/main/resources with the following content:
+
+```
+java.security.krb5.realm=<your_realm>
+java.security.krb5.kdc=<your_kdc>
+```
+
+Rebuild and restart the server.
 
 ## Tango REST device
 
