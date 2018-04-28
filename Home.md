@@ -12,13 +12,13 @@ Device may have the following properties:
 
 ![jive_properties](images/jive_properties.png)
 
-__TANGO_DB__ [optional]{default: tango://localhost:10000/sys/database/2} defines which tango_host(database)  will be exported through this server. __NOTE__ deprecated since rc4
+__TANGO_DB__ [optional: default=`tango://localhost:10000/sys/database/2`] defines which tango_host(database)  will be exported through this server. __NOTE__ deprecated since rc4
 
-__TANGO_ACCESS__ [optional]{default: tango://localhost:10000/sys/access_control/1} defines which TangoAccessControl device will be used for authentication. Maybe set to `none` this disables TangoAccessControl integration
+__TANGO_ACCESS__ [optional: default=`tango://localhost:10000/sys/access_control/1`] defines which TangoAccessControl device will be used for authentication. Maybe set to `none` this disables TangoAccessControl integration
 
-__TOMCAT_PORT__ [optional]{default: 10001} a port on which embedded tomcat will run
+__TOMCAT_PORT__ [optional:default=`10001`] a port on which embedded tomcat will run
 
-__TOMCAT_AUTH_METHOD__ [optional]{default: plain} defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
+__TOMCAT_AUTH_METHOD__ [optional:default=`plain`] defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
 
 Next you need to deploy and start mtangorest.server instance either via .war or .jar distribution:
 
