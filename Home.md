@@ -95,17 +95,17 @@ If above properties ain't set default username/password pair is: _tango-cs_/_tan
 
 ### kerberos
 
-Changes in the source code are required to setup it: 
-create a new file `kerberos.properties` in {src}/main/resources with the following content:
+By default krb-authorization module looks for krb5.conf file (`/etc/krb5.conf` for Linux).
 
-```
-java.security.krb5.realm=<your_realm>
-java.security.krb5.kdc=<your_kdc>
-```
+Kerberos realm and kdc may be overridden via jvm properties: `-Djava.security.krb5.realm=<your_realm> -Djava.security.krb5.kdc=<your_kdc>` 
+
+For instance in IntelliJ IDEA (Run -> Edit Configurations...):
+
+[![device](images/mtango_1.png)](Device)
 
 __NOTE__ realm must be in UPPER_CASE otherwise this error will occur: [stream modified (41)](https://stackoverflow.com/questions/21001950/krbexception-message-stream-modified-41-when-connecting-to-smb-share-using-k)
 
-Rebuild and restart the server.
+[Oracle Kerberos Requirements](https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/KerberosReq.html)
 
 ## Tango REST device
 
@@ -141,10 +141,12 @@ __NOTE__: when .war file is deployed Tango device instance name is defined in we
 ```
 
 
-## Groovy console
+## JavaScript console
 
-There is embedded Groovy console:
+There is an embedded JavaScript console:
 
 [![Groooovy!](images/groooovy!.png)](Groooovy!)
 
 To access it user must have mtango-groovy role.
+
+Variable `context` exports TangoRestServer instance into the console.
