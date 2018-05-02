@@ -98,7 +98,7 @@ If above properties ain't set default username/password pair is: _tango-cs_/_tan
 
 ### kerberos
 
-By default krb-authorization module looks for krb5.conf file (`/etc/krb5.conf` for Linux).
+By default krb-authorization module looks for krb5.conf file (`/etc/krb5.conf` for Linux) [1]
 
 Kerberos realm and kdc may be overridden via jvm properties: `-Djava.security.krb5.realm=<your_realm> -Djava.security.krb5.kdc=<your_kdc>` 
 
@@ -108,7 +108,7 @@ For instance in IntelliJ IDEA (Run -> Edit Configurations...):
 
 __NOTE__ realm must be in UPPER_CASE otherwise this error will occur: [stream modified (41)](https://stackoverflow.com/questions/21001950/krbexception-message-stream-modified-41-when-connecting-to-smb-share-using-k)
 
-[Oracle Kerberos Requirements](https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/KerberosReq.html)
+[1] [Oracle Kerberos Requirements](https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/KerberosReq.html)
 
 ## Tango REST device
 
