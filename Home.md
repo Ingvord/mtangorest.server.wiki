@@ -75,7 +75,10 @@ echo "Using JAVA_OPTS=$JAVA_OPTS"
 
 Now it is the time to test it. Use tango-cs/tango as username/password when prompted. The result must be like this one:
 
-[![test](images/mtango.server_test.png)](Test)
+```bash
+$ curl -u "tango-cs:tango" http://localhost:10001/tango/rest
+{"rc4":"http://localhost:10001/tango/rest/rc4"}
+```
 
 ## Authentication
 
