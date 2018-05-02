@@ -103,7 +103,7 @@ java.security.krb5.realm=<your_realm>
 java.security.krb5.kdc=<your_kdc>
 ```
 
-__NOTE__ realm must be in UPPERCASE otherwise this error will occur: [stream modified (41)](https://stackoverflow.com/questions/21001950/krbexception-message-stream-modified-41-when-connecting-to-smb-share-using-k)
+__NOTE__ realm must be in UPPER_CASE otherwise this error will occur: [stream modified (41)](https://stackoverflow.com/questions/21001950/krbexception-message-stream-modified-41-when-connecting-to-smb-share-using-k)
 
 Rebuild and restart the server.
 
