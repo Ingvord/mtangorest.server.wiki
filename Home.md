@@ -139,9 +139,10 @@ To setup ldap integration using .war distribution:
 ``` 
 
 3. Adjust content of the LDAP realm according to your environment [1, 2]. **DO NOT** change _commonRole_ attribute as it is required for mtangorest.server
-4. Restart Tomcat
+4. Restart Tomcat. You should be able to access tango/rest/rc4 using, for instance, tesla/password pair.
 
 [1] [Apache Tomcat JNDIReam configuraion](https://tomcat.apache.org/tomcat-8.5-doc/realm-howto.html#JNDIRealm)
+
 [2] [Configuring LDAP authentication (Apache Tomcat)](https://www.ibm.com/support/knowledgecenter/en/SSZH4A_6.0.0/com.ibm.worklight.help.doc/appcenter/r_ac_tom_ldap.html)
 
 #### .jar
