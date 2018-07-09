@@ -110,6 +110,44 @@ __NOTE__ realm must be in UPPER_CASE otherwise this error will occur: [stream mo
 
 [1] [Oracle Kerberos Requirements](https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/KerberosReq.html)
 
+### ldap
+
+#### .war
+
+To setup ldap integration using .war distribution:
+1. Deploy tango.war to {TOMCAT_BASE}/webapps
+2. Once Tomcat extracts all files i.e. creates tango folder add **context.xml** file to tango/META-INF:
+
+```xml
+<?xml version='1.0' encoding='utf-8'?>
+<Context reloadable="true">
+    <!-- Default set of monitored resources -->
+    <WatchedResource>WEB-INF/web.xml</WatchedResource>
+
+    <!-- LDAP realm. Here we use Online LDAP Test Server: 
+            http://www.forumsys.com/tutorials/integration-how-to/ldap/online-ldap-test-server/ -->
+    <Realm  className="org.apache.catalina.realm.JNDIRealm"
+            connectionURL="ldap://ldap.forumsys.com:389"
+            userSubtree="true"
+            userPattern="uid={0},dc=example,dc=com"
+            allRolesMode="authOnly"
+            commonRole="mtango-rest"
+    />
+
+
+</Context>
+``` 
+
+3. Adjust content of the LDAP realm according to your environment [1, 2]. **DO NOT** change _commonRole_ attribute as it is required for mtangorest.server
+4. Restart Tomcat
+
+[1] [Apache Tomcat JNDIReam configuraion](https://tomcat.apache.org/tomcat-8.5-doc/realm-howto.html#JNDIRealm)
+[2] [Configuring LDAP authentication (Apache Tomcat)](https://www.ibm.com/support/knowledgecenter/en/SSZH4A_6.0.0/com.ibm.worklight.help.doc/appcenter/r_ac_tom_ldap.html)
+
+#### .jar
+
+
+
 ## Tango REST device
 
 When started mTangoREST server deploys a Tango device:
