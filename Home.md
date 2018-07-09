@@ -156,7 +156,7 @@ userPattern=uid={0},dc=example,dc=com
 allRolesMode=authOnly
 ```
 
-mtangorest.server lookups this file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...`
+mtangorest.server lookups this file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...` in TangoRestServer startup script e.g. `-DLDAP_PROPERTIES=/etc/ldap.properties`
 
 ## Tango REST device
 
