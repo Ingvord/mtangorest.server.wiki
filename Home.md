@@ -18,7 +18,7 @@ __TANGO_ACCESS__ [optional: default=`tango://localhost:10000/sys/access_control/
 
 __TOMCAT_PORT__ [optional:default=`10001`] a port on which embedded tomcat will run
 
-__TOMCAT_AUTH_METHOD__ [optional:default=`plain`] defines which type of authentication mechanism will be used [plain|kerberos]. For more info on authentication see below.
+__TOMCAT_AUTH_METHOD__ [optional:default=`plain`] defines which type of authentication mechanism will be used [plain|kerberos|ldap]. For more info on authentication see below.
 
 Next you need to deploy and start mtangorest.server instance either via .war or .jar distribution:
 
@@ -147,7 +147,16 @@ To setup ldap integration using .war distribution:
 
 #### .jar
 
+When deployed using .jar distribution LDAP properties must be specified in a dedicated file e.g. _ldap.properties_:
 
+```properties
+connectionURL=ldap://ldap.forumsys.com:389
+userSubtree=true
+userPattern=uid={0},dc=example,dc=com
+allRolesMode=authOnly
+```
+
+mtangorest.server lookups this file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...`
 
 ## Tango REST device
 
