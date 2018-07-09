@@ -156,7 +156,11 @@ userPattern=uid={0},dc=example,dc=com
 allRolesMode=authOnly
 ```
 
-mtangorest.server lookups this file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...` in TangoRestServer startup script e.g. `-DLDAP_PROPERTIES=/etc/ldap.properties`
+In the example above [Online LDAP Test server](https://www.forumsys.com/tutorials/integration-how-to/ldap/online-ldap-test-server/) is used. 
+
+Alter the properties according to your environment! 
+
+mtangorest.server lookups _ldap.properties_ file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...` in TangoRestServer startup script e.g. `-DLDAP_PROPERTIES=/etc/ldap.properties`
 
 ## Tango REST device
 
