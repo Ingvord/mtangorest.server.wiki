@@ -194,7 +194,7 @@ Edit `/etc/tomcat8/server.xml` by uncommenting https connector and altering cert
 
 Restart Tomcat: `sudo service tomcat8 restart`
 
-**NOTE** Apache Tomcat prior 9 (running on Java 9) requires libtcnative-1 to be installed
+**NOTE** Apache Tomcat prior 9 (running on Java 8) requires libtcnative-1 to be installed
 
 ### .jar
 
