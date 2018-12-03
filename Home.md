@@ -162,6 +162,44 @@ Alter the properties according to your environment!
 
 mtangorest.server lookups _ldap.properties_ file in the cwd by default, otherwise specify  `-DLDAP_PROPERTIES=...` in TangoRestServer startup script e.g. `-DLDAP_PROPERTIES=/etc/ldap.properties`
 
+## Setup HTTP/2.0
+
+### .war
+
+For development purpose self-signed SSL certificate can be used. Ubuntu/Debian has pre-generated self-signed certificate:
+
+```
+$ sudo locate snakeoil
+/etc/ssl/certs/ssl-cert-snakeoil.pem
+/etc/ssl/private/ssl-cert-snakeoil.key
+```
+
+Add `tomcat8` user to `ssl-cert` group:
+
+`sudo gpasswd -a tomcat8 ssl-cert`
+
+Edit `/etc/tomcat8/server.xml` by uncommenting https connector and altering certificate files:
+
+```xml
+<Connector port="8443" protocol="org.apache.coyote.http11.Http11AprProtocol"
+               maxThreads="150" SSLEnabled="true" >
+        <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
+        <SSLHostConfig>
+            <Certificate certificateKeyFile="/etc/ssl/private/ssl-cert-snakeoil.key"
+                         certificateFile="/etc/ssl/certs/ssl-cert-snakeoil.pem"
+                         type="RSA" />
+        </SSLHostConfig>
+</Connector>
+```
+
+Restart Tomcat: `sudo service tomcat8 restart`
+
+**NOTE** Apache Tomcat prior 9 (running on Java 9) requires libtcnative-1 to be installed
+
+### .jar
+
+Not yet supported
+
 ## Tango REST device
 
 When started mTangoREST server deploys a Tango device:
