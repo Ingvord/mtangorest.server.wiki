@@ -166,7 +166,7 @@ mtangorest.server lookups _ldap.properties_ file in the cwd by default, otherwis
 
 ### .war
 
-For development purpose self-signed SSL certificate can be used. Ubuntu/Debian has pre-generated self-signed certificate:
+For development purpose self-signed SSL certificate can be used. Ubuntu/Debian has pre-generated self-signed certificate (package `ssl-cert`):
 
 ```
 $ sudo locate snakeoil
