@@ -198,7 +198,15 @@ Restart Tomcat: `sudo service tomcat8 restart`
 
 ### .jar
 
-Not yet supported
+To enable HTTP/2.0 in .jar distribution the following requirements must be met:
+
+1. Optionally provide ssl cert and key files as TangoRestServer device properties: `TOMCAT_SSL_CERTIFICATE_FILE` and `TOMCAT_SSL_CERTIFICATE_KEY_FILE`. By default these are `/etc/ssl/certs/ssl-cert-snakeoil.pem` and `/etc/ssl/private/ssl-cert-snakeoil.key` respectfully.
+
+2. Install required `libtcnative-1` library (for Tomcat 9.0.13 1.2.14 is required)
+
+3. Run TangoRestServer under user with read access to certificate private key (member of ssl-cert group)
+
+**NOTE**: HTTP/2.0 entry point will be available on Tomcat port + 40 e.g. if Tomcat port is set to 10001 (default value) corresponding HTTP/2.0 entry point will be on port 10041.
 
 ## Tango REST device
 
