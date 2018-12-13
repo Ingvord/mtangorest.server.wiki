@@ -20,6 +20,10 @@ __TOMCAT_PORT__ [optional:default=`10001`] a port on which embedded tomcat will 
 
 __TOMCAT_AUTH_METHOD__ [optional:default=`plain`] defines which type of authentication mechanism will be used [plain|kerberos|ldap]. For more info on authentication see below.
 
+__TOMCAT_SSL_CERTIFICATE_FILE__ [optional:default=`/etc/ssl/certs/ssl-cert-snakeoil.pem`] defines SSL certificate file used for HTTP/2.0 entrypoint
+
+__TOMCAT_SSL_CERTIFICATE_KEY_FILE__ [optional:default=`/etc/ssl/private/ssl-cert-snakeoil.key`] defines SSL certificate key file used for HTTP/2.0 entrypoint
+
 Next you need to deploy and start mtangorest.server instance either via .war or .jar distribution:
 
 ## .war
