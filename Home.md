@@ -1,6 +1,6 @@
-# Getting started with mTangoREST.server
+# Getting started with rest-server
 
-Step-by-step guideline on how to install Tango REST API server and TangoWebapp (client) on Windows can be found here: [Tango Controls tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
+Step-by-step guideline on how to install Tango REST API server and Waltz (client) on Windows can be found here: [Tango Controls tutorial](http://tango-controls.readthedocs.io/en/latest/tutorials-and-howtos/tutorials/install-tango-webapp.html)
 
 ## setup Tango Controls environment
 
@@ -113,6 +113,19 @@ For instance in IntelliJ IDEA (Run -> Edit Configurations...):
 __NOTE__ realm must be in UPPER_CASE otherwise this error will occur: [stream modified (41)](https://stackoverflow.com/questions/21001950/krbexception-message-stream-modified-41-when-connecting-to-smb-share-using-k)
 
 [1] [Oracle Kerberos Requirements](https://docs.oracle.com/javase/8/docs/technotes/guides/security/jgss/tutorials/KerberosReq.html)
+
+#### .war
+
+Add JAAS realm to META-INF/context.xml or {TOMCAT_HOME}/conf/server.xml:
+
+```xml
+        <Realm className="org.apache.catalina.realm.JAASRealm"
+               appName="TangoRestServer"
+               userClassNames="javax.security.auth.kerberos.KerberosPrincipal"
+               roleClassNames="org.apache.catalina.users.MemoryRole"
+               configFile="jaas.conf"/>
+
+```
 
 ### ldap
 
